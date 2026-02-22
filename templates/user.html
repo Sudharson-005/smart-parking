@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard - Smart Parking</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            text-align: center;
+        }
+
+        .header {
+            padding: 20px;
+        }
+
+        .logout {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background: white;
+            color: black;
+            padding: 8px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .slots {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 25px;
+        }
+
+        .slot {
+            width: 120px;
+            height: 120px;
+            background: red;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .slot.free {
+            background: #28a745;
+        }
+
+        .slot.occupied {
+            background: #e74c3c;
+            cursor: not-allowed;
+        }
+
+        .slot:hover {
+            transform: scale(1.05);
+        }
+
+        .booking-box {
+            margin-top: 40px;
+            background: white;
+            color: black;
+            display: inline-block;
+            padding: 25px;
+            border-radius: 15px;
+            width: 350px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #6a11cb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2575fc;
+        }
+    </style>
+
+    <script>
+        function selectSlot(slotId, status) {
+            if (status === "Occupied") {
+                alert("This slot is already occupied!");
+                return;
+            }
+            document.getElementById("slot_id").value = slotId;
+            document.getElementById("selectedSlot").innerText = "Selected Slot: " + slotId;
+        }
+    </script>
+</head>
+<body>
+
+<a class="logout" href="/logout">Logout</a>
+
+<div class="header">
+    <h1>Welcome {{ username }}</h1>
+    <h2>Parking Slot Booking</h2>
+</div>
+
+<!-- SLOT DISPLAY -->
+<div class="slots">
+    {% for slot in slots %}
+        <div class="slot {{ 'free' if slot[1]=='Free' else 'occupied' }}"
+             onclick="selectSlot({{ slot[0] }}, '{{ slot[1] }}')">
+            Slot {{ slot[0] }}
+        </div>
+    {% endfor %}
+</div>
+
+<!-- BOOKING FORM -->
+<div class="booking-box">
+    <h3 id="selectedSlot">Selected Slot: None</h3>
+
+    <form action="/book_slot" method="POST">
+        <input type="hidden" name="slot_id" id="slot_id" required>
+
+        <label>Select Date:</label><br>
+        <input type="date" name="date" required><br>
+
+        <label>Select Time:</label><br>
+        <input type="time" name="time" required><br>
+
+        <label>Payment Method:</label><br>
+        <select name="payment" required>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+            <option value="Cash">Cash</option>
+        </select><br>
+
+        <button type="submit">Book & Pay</button>
+    </form>
+</div>
+
+</body>
+</html>

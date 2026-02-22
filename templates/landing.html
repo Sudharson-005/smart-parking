@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Parking System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 380px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            text-align: center;
+            color: white;
+        }
+
+        .card h1 {
+            margin-bottom: 10px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .card p {
+            margin-bottom: 30px;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: bold;
+        }
+
+        .signin {
+            background: white;
+            color: #333;
+        }
+
+        .signin:hover {
+            background: #f1f1f1;
+        }
+
+        .signup {
+            background: #00c6ff;
+            color: white;
+        }
+
+        .signup:hover {
+            background: #0096c7;
+        }
+
+        .admin {
+            background: #ff4b2b;
+            color: white;
+        }
+
+        .admin:hover {
+            background: #d63a1f;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>🚗 Smart Parking</h1>
+        <p>IoT + Web Based Parking Management System</p>
+
+        <!-- User Sign In -->
+        <button class="btn signin" onclick="window.location.href='/login'">
+            User Sign In
+        </button>
+
+        <!-- User Sign Up -->
+        <button class="btn signup" onclick="window.location.href='/signup'">
+            Create New Account (Sign Up)
+        </button>
+
+        <!-- Admin Login -->
+        <button class="btn admin" onclick="window.location.href='/admin'">
+            Admin Login
+        </button>
+
+        <div class="footer">
+            Final Year Project • Smart Parking System
+        </div>
+    </div>
+
+</body>
+</html>

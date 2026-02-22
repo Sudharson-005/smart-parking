@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Parking Slot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>🅿️ Book Your Parking Slot</h1>
+
+    <div class="grid">
+        {% for slot in slots %}
+        <div class="slot {{ slot[2].lower() }}">
+            <h2>Slot {{ slot[1] }}</h2>
+            <p>Status: {{ slot[2] }}</p>
+
+            {% if slot[2] == 'Available' %}
+            <form method="POST" action="/book/{{ slot[0] }}">
+                <button type="submit" class="book-btn">Book Slot</button>
+            </form>
+            {% else %}
+            <button disabled class="occupied-btn">Occupied</button>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="/">⬅ Back to Home</a>
+</body>
+</html>
